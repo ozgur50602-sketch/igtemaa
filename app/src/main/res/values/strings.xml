@@ -34,6 +34,12 @@
     <string name="confirm_reset_title">Sıfırla</string>
     <string name="action_cancel">Vazgeç</string>
 
+    <string name="tab_home">Ana sayfa</string>
+    <string name="tab_search">Ara</string>
+    <string name="tab_create">Oluştur</string>
+    <string name="tab_activity">Aktivite</string>
+    <string name="tab_profile">Profil (ayarlar için uzun bas)</string>
+
     <string name="note_scope">Bu uygulama yalnızca içeriğin arkasındaki zemin rengini/resmini değiştirir; Instagram\'ın kendi arayüzünü veya uygulamasını değiştirmez.</string>
 
     <string name="toast_image_too_large">Resim çok büyük (en fazla 4 MB), daha küçük bir resim seç</string>

@@ -4,27 +4,53 @@ import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
-import android.view.Menu
-import android.view.MenuItem
+import android.view.View
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.ProgressBar
-import android.widget.Toolbar
 
 /**
  * netflix-linux/src/main.js'teki BrowserWindow'un karşılığı: instagram.com'u
- * tam ekran bir WebView'da açan tek pencere. Netflix sürümünün aksine burada
- * Discord Rich Presence veya Widevine yok — istenen tek şey arka plan teması,
- * bu yüzden kapsam kasıtlı olarak dar tutuldu.
+ * tam ekran bir WebView'da açan tek pencere. Alt sekme çubuğu iOS Instagram
+ * uygulamasının navigasyon çubuğunu taklit ediyor (ev / ara / oluştur /
+ * aktivite / profil) — ama bu yalnızca bizim sarmalayıcımızın kendi kromu,
+ * Instagram'ın gerçek arayüzüne dokunmuyor; sekmeler sadece WebView'u ilgili
+ * sayfaya yönlendiriyor. Discord Rich Presence veya Widevine yok, kapsam
+ * kasıtlı olarak dar tutuldu.
  */
 class MainActivity : Activity() {
 
     companion object {
         private const val HOME_URL = "https://www.instagram.com/"
+        private const val EXPLORE_URL = "https://www.instagram.com/explore/"
+        private const val REELS_URL = "https://www.instagram.com/reels/"
+        private const val ACTIVITY_URL = "https://www.instagram.com/accounts/activity/"
         private const val REQ_SETTINGS = 100
+
+        // Kullanıcı adını bilmediğimiz için profile sabit bir URL ile gidemiyoruz;
+        // Instagram'ın kendi web arayüzündeki profil bağlantısını arayıp tıklamak
+        // (aria-label="Profile" taşıyan <svg>'nin en yakın <a> atası) en güvenilir yol.
+        private const val CLICK_PROFILE_JS = """
+(function(){
+  function findProfileLink(){
+    var svgs = document.querySelectorAll('svg[aria-label]');
+    for (var i = 0; i < svgs.length; i++){
+      var label = (svgs[i].getAttribute('aria-label') || '').toLowerCase();
+      if (label.indexOf('profile') !== -1){
+        var a = svgs[i].closest('a');
+        if (a) return a;
+      }
+    }
+    return null;
+  }
+  var link = findProfileLink();
+  if (link) { link.click(); return true; }
+  return false;
+})();
+"""
     }
 
     private lateinit var webView: WebView
@@ -34,19 +60,42 @@ class MainActivity : Activity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        val toolbar = findViewById<Toolbar>(R.id.toolbar)
-        toolbar.title = getString(R.string.app_name)
-        toolbar.inflateMenu(R.menu.main_menu)
-        toolbar.setOnMenuItemClickListener { item -> onMenuItem(item) }
-
         progress = findViewById(R.id.progress)
         webView = findViewById(R.id.webview)
         setUpWebView()
+        setUpTabBar()
 
         if (savedInstanceState != null) {
             webView.restoreState(savedInstanceState)
         } else {
             webView.loadUrl(HOME_URL)
+        }
+    }
+
+    private fun setUpTabBar() {
+        val tabHome = findViewById<View>(R.id.tabHome)
+        val tabSearch = findViewById<View>(R.id.tabSearch)
+        val tabCreate = findViewById<View>(R.id.tabCreate)
+        val tabActivity = findViewById<View>(R.id.tabActivity)
+        val tabProfile = findViewById<View>(R.id.tabProfile)
+
+        tabHome.setOnClickListener { webView.loadUrl(HOME_URL) }
+        tabSearch.setOnClickListener { webView.loadUrl(EXPLORE_URL) }
+        tabCreate.setOnClickListener { webView.loadUrl(REELS_URL) }
+        tabActivity.setOnClickListener { webView.loadUrl(ACTIVITY_URL) }
+        tabProfile.setOnClickListener {
+            webView.evaluateJavascript(CLICK_PROFILE_JS) { result ->
+                // Instagram'ın kendi profil bağlantısı bulunamazsa (ör. sayfa henüz
+                // tam yüklenmediyse) en azından ana sayfaya düş, boş ekranda kalma.
+                if (result != "true") webView.loadUrl(HOME_URL)
+            }
+        }
+        // Uygulamanın kendi (arka plan) Ayarlar ekranı artık üst menüde değil —
+        // iOS tarzı 5 ikonluk sekme çubuğunu bozmamak için profil ikonuna uzun
+        // basınca açılıyor.
+        tabProfile.setOnLongClickListener {
+            startActivityForResult(Intent(this, SettingsActivity::class.java), REQ_SETTINGS)
+            true
         }
     }
 
@@ -57,8 +106,7 @@ class MainActivity : Activity() {
         s.domStorageEnabled = true
         s.databaseEnabled = true
         // Instagram masaüstü/mobil web ayrımını User-Agent'a göre yapar; varsayılan
-        // WebView UA'sı çoğu zaman tanınır, dokunmuyoruz (netflix-linux'un Chrome
-        // taklidi yapma nedeninin aksine, burada Electron damgası yok).
+        // WebView UA'sı çoğu zaman tanınır, dokunmuyoruz.
         s.loadWithOverviewMode = true
         s.useWideViewPort = true
         s.setSupportZoom(false)
@@ -67,7 +115,7 @@ class MainActivity : Activity() {
         webView.webChromeClient = object : WebChromeClient() {
             override fun onProgressChanged(view: WebView, newProgress: Int) {
                 progress.progress = newProgress
-                progress.visibility = if (newProgress in 1..99) android.view.View.VISIBLE else android.view.View.GONE
+                progress.visibility = if (newProgress in 1..99) View.VISIBLE else View.GONE
             }
         }
 
@@ -105,22 +153,6 @@ class MainActivity : Activity() {
         // Ayarlar ekranından dönüldüğünde yeni temayı hemen yansıt.
         if (::webView.isInitialized) applyTheme()
     }
-
-    private fun onMenuItem(item: MenuItem): Boolean {
-        return when (item.itemId) {
-            R.id.action_home -> { webView.loadUrl(HOME_URL); true }
-            R.id.action_back -> { if (webView.canGoBack()) webView.goBack(); true }
-            R.id.action_forward -> { if (webView.canGoForward()) webView.goForward(); true }
-            R.id.action_reload -> { webView.reload(); true }
-            R.id.action_settings -> {
-                startActivityForResult(Intent(this, SettingsActivity::class.java), REQ_SETTINGS)
-                true
-            }
-            else -> false
-        }
-    }
-
-    override fun onCreateOptionsMenu(menu: Menu): Boolean = true // menü Toolbar.inflateMenu ile dolduruluyor
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)

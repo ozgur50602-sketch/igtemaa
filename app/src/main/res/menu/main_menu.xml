@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/action_home" android:title="@string/menu_home" android:showAsAction="never" />
+    <item android:id="@+id/action_back" android:title="@string/menu_back" android:showAsAction="never" />
+    <item android:id="@+id/action_forward" android:title="@string/menu_forward" android:showAsAction="never" />
+    <item android:id="@+id/action_reload" android:title="@string/menu_reload" android:showAsAction="never" />
+    <item android:id="@+id/action_settings" android:title="@string/menu_settings" android:showAsAction="always" />
+</menu>

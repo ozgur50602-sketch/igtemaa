@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- iOS Ayarlar ekranının görsel diline sadık paleti: sadece renk sabitleri,
+         Apple'a ait font/ikon/varlık yok. -->
+    <color name="ios_group_bg">#F2F2F7</color>
+    <color name="ios_card_bg">#FFFFFF</color>
+    <color name="ios_divider">#DCDCE1</color>
+    <color name="ios_label">#1C1C1E</color>
+    <color name="ios_secondary_label">#8E8E93</color>
+    <color name="ios_blue">#007AFF</color>
+    <color name="ios_switch_on">#34C759</color>
+    <color name="ios_switch_track_off">#E9E9EB</color>
+    <color name="ios_destructive">#FF3B30</color>
+
+    <color name="toolbar_bg">#1C1C1E</color>
+    <color name="toolbar_fg">#FFFFFF</color>
+
+    <!-- Arka plan hazır temaları — netflix-linux masaüstü uygulamasıyla aynı palet -->
+    <color name="preset_siyah">#000000</color>
+    <color name="preset_gece_mavisi">#0B1224</color>
+    <color name="preset_erik">#170B22</color>
+    <color name="preset_orman">#0A1510</color>
+    <color name="preset_kor">#1C0F08</color>
+</resources>

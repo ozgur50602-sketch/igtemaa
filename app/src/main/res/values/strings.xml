@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">IG Tema</string>
+    <string name="settings_title">Ayarlar</string>
+
+    <string name="menu_settings">Görünüm</string>
+    <string name="menu_back">Geri</string>
+    <string name="menu_forward">İleri</string>
+    <string name="menu_reload">Yenile</string>
+    <string name="menu_home">Ana sayfa</string>
+
+    <string name="group_background">ARKA PLAN</string>
+    <string name="row_mode">Mod</string>
+    <string name="mode_default">Orijinal</string>
+    <string name="mode_color">Düz Renk</string>
+    <string name="mode_image">Resim</string>
+
+    <string name="row_color">Renk</string>
+    <string name="row_custom_hex">Özel (örn. #141414)</string>
+    <string name="row_pick_image">Resim Seç</string>
+    <string name="row_no_image">Resim seçilmedi</string>
+    <string name="row_dim">Karartma</string>
+
+    <string name="group_presets">HAZIR TEMALAR</string>
+    <string name="preset_default">Orijinal</string>
+    <string name="preset_amoled">Siyah</string>
+    <string name="preset_midnight">Gece Mavisi</string>
+    <string name="preset_plum">Erik</string>
+    <string name="preset_forest">Orman</string>
+    <string name="preset_ember">Kor</string>
+
+    <string name="group_reset">SIFIRLA</string>
+    <string name="row_reset">Tüm görünüm ayarlarını sıfırla</string>
+    <string name="confirm_reset_title">Sıfırla</string>
+    <string name="action_cancel">Vazgeç</string>
+
+    <string name="note_scope">Bu uygulama yalnızca içeriğin arkasındaki zemin rengini/resmini değiştirir; Instagram\'ın kendi arayüzünü veya uygulamasını değiştirmez.</string>
+
+    <string name="toast_image_too_large">Resim çok büyük (en fazla 4 MB), daha küçük bir resim seç</string>
+    <string name="toast_invalid_hex">Geçerli bir renk kodu gir (#RRGGBB)</string>
+    <string name="toast_reset_done">Görünüm ayarları sıfırlandı</string>
+</resources>

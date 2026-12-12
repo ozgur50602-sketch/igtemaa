@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Özgün, jenerik bir "tema seçici" ikonu: üç örtüşen renk dairesi.
+     Instagram'ın logosuyla hiçbir ortak öğesi yok (kamera/çerçeve/nokta motifi yok). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:pathData="M22,0 H86 A22,22 0 0 1 108,22 V86 A22,22 0 0 1 86,108 H22 A22,22 0 0 1 0,86 V22 A22,22 0 0 1 22,0 Z"
+        android:fillColor="#1C1C1E" />
+    <path android:pathData="M44,38 m-22,0 a22,22 0 1,0 44,0 a22,22 0 1,0 -44,0"
+        android:fillColor="#F59E0B" android:fillAlpha="0.85" />
+    <path android:pathData="M68,38 m-22,0 a22,22 0 1,0 44,0 a22,22 0 1,0 -44,0"
+        android:fillColor="#4F8CFF" android:fillAlpha="0.85" />
+    <path android:pathData="M56,66 m-22,0 a22,22 0 1,0 44,0 a22,22 0 1,0 -44,0"
+        android:fillColor="#B565F5" android:fillAlpha="0.85" />
+</vector>

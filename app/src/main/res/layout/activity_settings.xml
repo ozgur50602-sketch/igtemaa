@@ -72,7 +72,7 @@
             android:paddingTop="20dp"
             android:paddingBottom="40dp">
 
-            <!-- ---- ARKA PLAN kartı ---- -->
+            <!-- ARKA PLAN kartı -->
         <TextView
             style="@style/SettingsSectionHeader"
             android:text="@string/group_background" />
@@ -259,7 +259,7 @@
             android:textColor="@color/ios_secondary_label"
             android:textSize="13sp" />
 
-        <!-- ---- SIFIRLA kartı ---- -->
+        <!-- SIFIRLA kartı -->
         <TextView
             style="@style/SettingsSectionHeader"
             android:text="@string/group_reset" />
